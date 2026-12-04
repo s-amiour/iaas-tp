@@ -15,7 +15,7 @@ if [ -z "$PASS" ]; then read -r -s -p "Password for PostgreSQL user $DB_USER: " 
 [ "${#PASS}" -ge 12 ] || { echo "ERROR: choose a strong password (12 characters minimum)." >&2; exit 1; }
 
 say "Checking the address and the route to gw"
-ip -4 addr show | grep -q "${DB_IP//./\\.}/24" || { echo "ERROR: $DB_IP is not configured. Apply netplan first." >&2; exit 1; }
+ip -4 addr show | grep -qF "$DB_IP/24" || { echo "ERROR: $DB_IP is not configured. Apply netplan first." >&2; exit 1; }
 ping -c 1 -W 3 "$GW_IP" >/dev/null || { echo "ERROR: gw ($GW_IP) does not answer." >&2; exit 1; }
 
 say "Installing PostgreSQL"
