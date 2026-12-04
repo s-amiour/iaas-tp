@@ -1,0 +1,10 @@
+# Never commit secrets
+id_*
+*.pem
+*.key
+*.env
+.env
+*password*
+*.vdi
+*.vbox
+docs/
