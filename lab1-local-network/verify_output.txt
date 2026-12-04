@@ -1,0 +1,18 @@
+== verify.sh — 2026-12-04 22:29:05 ==
+
+Precondition
+  [PASS] ssh lab-gw works (key + host-only)
+
+Flows that must WORK
+  [PASS] ALLOWED  A1 host -> web:80 through gw (DNAT)
+  [PASS] ALLOWED  A2 host -> web SSH through the bastion
+  [PASS] ALLOWED  A3 web -> db:5432 (PostgreSQL)
+  [PASS] ALLOWED  A4 db -> Internet through gw (NAT)
+
+Flows that must FAIL (timeout expected)
+  [PASS] BLOCKED  B1 host -> db:22 directly (no route) — timed out (dropped by a firewall)
+  [PASS] BLOCKED  B2 web -> db:22 (SSH only from the bastion) — timed out (dropped by a firewall)
+  [PASS] BLOCKED  B3 gw -> db:5432 (only web may connect) — timed out (dropped by a firewall)
+  [PASS] BLOCKED  B4 db -> web:80 (back -> dmz is not allowed) — timed out (dropped by a firewall)
+
+Result: 9 passed, 0 failed, 0 warning(s)
