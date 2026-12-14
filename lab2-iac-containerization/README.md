@@ -26,3 +26,32 @@ lab2-terraform-docker/   student project (they write the .tf files)
 2. VM console: `sudo bash set_identity.sh`; copy this folder to the VM (`scp -r`, or git clone).
 3. `sudo bash install_docker.sh && sudo bash install_terraform.sh`; log out/in; `docker run --rm hello-world`.
 4. In `lab2-terraform-docker/`: write versions.tf, variables.tf, main.tf, outputs.tf, modules/networks (see the lab guide).
+
+## Initial Structure
+
+```text
+lab2-iac-containerization
+├─ lab-ch4-docker
+│  ├─ app
+│  │  ├─ .dockerignore
+│  │  ├─ app.py
+│  │  └─ Dockerfile
+│  ├─ create_dockerhost.sh
+│  ├─ install_docker.sh
+│  ├─ install_terraform.sh
+│  └─ set_identity.sh
+├─ lab2-terraform-docker
+│  ├─ evidence.sh
+│  ├─ localstack-optional
+│  │  ├─ compose.localstack.yaml
+│  │  └─ main.tf
+│  ├─ modules
+│  │  └─ networks
+│  ├─ proxy
+│  │  └─ default.conf.tftpl
+│  ├─ README.md
+│  ├─ terraform.tfvars
+│  └─ terraform.tfvars.example
+└─ README.md
+
+```
